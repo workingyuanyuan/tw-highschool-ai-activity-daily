@@ -5,6 +5,18 @@
 
 ---
 
+## 2026-08-18 14:03 ｜ 執行者：Antigravity (gemini-3.7-flash)
+- 做了什麼：
+  1. 改寫 `README.md`，去工程黑話、去表情符號，明確定位為「高中職 AI 相關活動日報」
+  2. 提供更直觀自然的一句話執行 Prompt 與排程設定 Prompt 範例
+  3. 整理專案文件分工與篩選原則說明
+- 產出檔案：`README.md`
+- 遇到的問題：無
+- 給下一個代理的提醒：
+  - `README.md` 已完成教師友善化重構，後續若調整篩選原則請同步留意 `PROJECT.md` 與 `prompts/`。
+
+---
+
 ## 2026-08-18 10:48 ｜ 執行者：Antigravity (gemini-3.7-flash)
 - 做了什麼：
   1. 執行 `prompts/daily-collection.md` 產出 2026-08-18 每日學生活動快照
