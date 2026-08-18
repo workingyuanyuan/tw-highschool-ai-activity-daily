@@ -23,6 +23,18 @@
 
 ---
 
+## 取得專案
+
+本專案無需安裝任何程式語言環境或依賴套件。若要將專案下載至電腦中，可開啟支援終端機或 Git 的 AI 工具（例如 Antigravity、Claude Code、Codex 等），輸入以下指令即可自動完成下載：
+
+```text
+請幫我下載這個專案並進入專案目錄：https://github.com/workingyuanyuan/tw-highschool-ai-activity-daily.git
+```
+
+*(若習慣自行操作，亦可直接使用 Git Clone 或點擊 GitHub 頁面的「Download ZIP」下載解壓縮)*
+
+---
+
 ## 執行方式
 
 本專案將篩選邏輯與各站處理規則定義於提示詞（Prompt）中，由具備網路讀取與檔案解析能力的 AI 工具執行。
