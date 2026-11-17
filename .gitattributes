@@ -1,0 +1,2 @@
+# 版本庫內一律存 LF；Windows 端編輯器寫出的 CRLF 在提交時自動正規化，避免整檔假差異。
+* text=auto eol=lf
