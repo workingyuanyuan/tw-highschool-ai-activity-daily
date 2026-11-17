@@ -1,3 +1,12 @@
+## 2026-11-17 23:10 ｜ 執行者：Claude Code (Fable 5.2)
+- 做了什麼：使用者核准架構檢討的前兩步。(1) 版控整理：新增 `.gitattributes`（一律 LF）、提交 2026-09-01 校準與 10-15 之後的 LOG、`activities/` 改為納入版控；全部在分支 `restructure/step1-2`，未 push。(2) 拆出閱讀視圖：`prompts/daily-collection.md` 新增第十六節「短日報」，`daily-collection-standalone.md` 標示停止同步，`PROJECT.md` 7.0／7.1／10.1 對應更新。未執行每日蒐集。
+- 產出檔案：[digest/2026-11-16.md](digest/2026-11-16.md)（依既有快照回填的格式範例）、`.gitattributes`
+- 遇到的問題：提交時曾遇到一次 `.git/index.lock`，重試即成功，原因不明。
+- 給下一個代理的提醒：
+  - **每輪除了全量快照，還要寫 `digest/YYYY-MM-DD.md`**，規則在 `prompts/daily-collection.md` 第十六節。使用者只讀短日報；全量快照照舊完整產出。
+  - `activities/` 與 `digest/` 現在都進版控，每輪結束請一併提交。
+  - B 級是否移出短日報、判準如何修訂，使用者尚未決定，不要自行更動。
+
 ## 2026-11-17 22:20 ｜ 執行者：Claude Code (Fable 5.2；Astra／Argon 唯讀顧問)
 - 做了什麼：應使用者要求做架構檢討（唯讀分析，未執行每日蒐集）。讀完 PROJECT／prompts／SOURCES／OPERATIONS／CALIBRATION／LOG 與 30 份日報，提出「事實庫（catalog）→ 判斷（lens）→ 視圖（digest／公開目錄）」分層方案，結論已在對話中回報使用者，等待使用者裁決。
 - 產出檔案：無（未新增或修改任何專案檔案，僅追加本筆紀錄）。
