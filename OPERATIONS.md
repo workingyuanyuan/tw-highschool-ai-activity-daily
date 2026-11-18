@@ -52,6 +52,19 @@
 - **無頭瀏覽器**：Antigravity worker 內建 `chrome-devtools-mcp`；Claude Code 有瀏覽器工具。
 - `pdftoppm` **未安裝**，故無法渲染 PDF 為圖片，請走 `pdftotext`。
 
+### WSL／Linux 環境（2026-11-18 實測）
+
+上面的 `pdftotext` 是 Windows 路徑，在 WSL 不存在；系統 python3 也沒有 pip。
+
+- **PDF／DOCX／ODT**：`uv venv tmp/venv && uv pip install --python tmp/venv/bin/python pdfminer.six python-docx`，
+  PDF 用 pdfminer 轉文字，DOCX／ODT 用 zipfile 解 XML。結束時連同 `tmp/` 一起刪除。
+- **Google 文件／Drive**：文件用 `https://docs.google.com/document/d/<ID>/export?format=txt`，
+  Drive 檔案用 `https://drive.google.com/uc?export=download&id=<ID>`，curl 即可。
+- **獎金獵人內頁**：不必渲染。curl 取原始 HTML，完整辦法在 `<script type="application/ld+json">` 的 `description`。
+  列表頁才需要渲染，而且第一屏只有 25 則，要往下捲。`kwd.tw` 這類競賽官網其實架在獎金獵人上，讀對應的 bhuntr 內頁。
+- **憑證錯誤**（聯發科智在家鄉、mata.moe.edu.tw）：curl 失敗時改用無頭瀏覽器；仍失敗就搜尋學校網站上的簡章副本，並標 `搜尋取得`。
+- **海報圖片**：可以直接看圖讀字；QR 碼裡的網址讀不到，記為「辦法在 QR 碼裡」。
+
 ---
 
 

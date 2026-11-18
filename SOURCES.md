@@ -121,6 +121,38 @@ RPage 動態模組）。若無渲染能力，這些會全部被誤記為失效�
 
 ## 【啟用】
 
+### 本輪應讀清單（21 個；每日蒐集只需讀這張表）
+
+這張表是唯一的應讀清單，一列一個來源。本節以下的段落是選源過程的歷史紀錄，
+其中的編號有重複、校名有誤（2026-11-18 實跑查出），執行每日蒐集時不必讀。
+
+| # | 名稱 | 網址 | 怎麼讀（2026-11-18 實測） |
+|---|---|---|---|
+| 1 | 大安高工 競賽資訊 | https://www.taivs.tp.edu.tw/rssfeeds?a=T0RESTk1ODgxNzE3NDMzODk1MVRDaW50ZWx5&b=T0RESTYyaW50ZWx5&c=T0RESU56UTRNekF6TnpnPTVnVE55Y1ROeElrVGludGVseQ== | curl 直讀 RSS（宣告 iso-8859-1，實為 UTF-8） |
+| 2 | 高雄高工 競賽公告 | https://www.ksvs.kh.edu.tw/v4/cpsub/index-race.php | curl；每頁約 60 則，要翻頁 |
+| 3 | 鳳新高中 營隊競賽 | https://www.fhsh.khc.edu.tw/aa/營隊競賽 | curl 分類頁（WordPress） |
+| 4 | 高師大附中 校外競賽與活動 | https://www.nknush.kh.edu.tw/category/competitions-activities/external-competitions-activities/ | curl 分類頁或分類 feed |
+| 5 | 臺南女中 學生競賽 | https://www.tngs.tn.edu.tw/category/文章分類/學生活動/學生競賽/ | 分類 feed 只有最近 10 則，要另讀 HTML 分類頁翻頁；網址含中文需編碼 |
+| 6 | 斗六高中 營隊研習競賽 | https://www.tlsh.ylc.edu.tw/affairs/stu-affairs/camp/ | 讀 HTML 分類頁（分類 feed 2026-11-18 回 0 則）；寒假前會一次貼數十則營隊，要翻頁 |
+| 7 | 彰化高中 競賽公告 | https://www.chsh.chc.edu.tw/p/403-1009-70.php | curl（RPage） |
+| 8 | 西松高中 校外競賽公告 | https://www.hssh.tp.edu.tw/p/412-1000-540.php | curl（RPage） |
+| 9 | 大里高中 校外活動與競賽 | https://dlsh.tc.edu.tw/p/403-1068-2145-1.php | curl（RPage） |
+| 10 | 全國技藝競賽資訊平臺－商業類 | https://sci-me.k12ea.gov.tw/Contest/ContestAnnounList?c_class=2 | curl |
+| 11 | 臺北護理健康大學 學生專題競賽 | https://icd-rnd.ntunhs.edu.tw/p/412-1038-150.php?Lang=zh-tw | curl（RPage） |
+| 12 | ewant 育網自主學習競賽 | https://www.ewant.org/local/enterprise/sailpage.php?id=279 | curl；頁面並列歷屆，先確認年份 |
+| 13 | 獎金獵人 競賽平台 | https://bhuntr.com/tw/competitions | 列表要渲染並往下捲（第一屏只有 25 則）；**內頁不必渲染**，curl 讀原始 HTML 的 `application/ld+json` 就有完整辦法 |
+| 14 | 中學生網站 | https://www.shs.edu.tw/ | curl 首頁 |
+| 15 | 旺宏教育基金會 | https://www.mxeduc.org.tw/_layouts/15/WebPages/NewsSearch.aspx | 須渲染 |
+| 16 | 北一女中 最新消息（舊表誤記為復興高中） | https://www.fg.tp.edu.tw/news/ | curl；全校綜合公告，競賽比例很低 |
+| 17 | 中山女高 最新消息（舊表誤記為成功高中） | https://www.csghs.tp.edu.tw/news/ | curl；全校綜合公告，競賽比例很低 |
+| 18 | AI CUP | https://www.aicup.tw/news | 須渲染（Wix）；競賽本體在 aidea-web.tw 的議題頁，也須渲染 |
+| 19 | 聯發科技 智在家鄉 | https://geniusforhome.mediatek.com/news | curl 會遇到憑證錯誤，改用渲染 |
+| 20 | 臺灣國際科學展覽會 TISF | https://twsf.ntsec.gov.tw/News.aspx | curl |
+| 21 | 錦和高中 學生競賽 | https://www.jhsh.ntpc.edu.tw/p/403-1000-51.php?Lang=zh-tw | curl（RPage） |
+
+已停用、不列入應讀：木柵高工 學習檔案專區、教育部 氣候變遷競賽（理由見下方歷史紀錄）。
+`fg.tp.edu.tw` 是北一女中、`csghs.tp.edu.tw` 是中山女高；下方舊表寫成復興高中、成功高中是錯的，為保留紀錄未改。
+
 階段 A 體檢後選定的 12 個精讀來源。排序鍵：**競賽專屬列表頁 > 有 RSS > 可抓性**。
 
 ### ⚠ 環境分工：Gemini Spark 取不到的來源（2026-08-17）
