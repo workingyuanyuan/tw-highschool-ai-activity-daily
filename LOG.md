@@ -1,3 +1,9 @@
+## 2026-11-18 22:32 ｜ 執行者：Claude Code (Fable 5.2)
+- 做了什麼：使用者決定目錄網站只做繁體中文、外觀樸素、名稱 `tw-hs-contests`。在 `~/Projects/docs-sites/tw-hs-contests/` 建好範例網站：三則範例比賽（龍華短影音、東海智慧永續、求真盃）、由資料檔產生頁面的腳本、首頁、截止月份與類別索引、關於頁、每頁的 Markdown 版本、`llms.txt` 與資料檔；`pnpm verify` 通過。截圖存於 `~/Projects/docs-sites/preview/tw-hs-contests/`，等待使用者確認外觀。**尚未建立 git、尚未發布。本 repo 沒有變動。**
+- 產出檔案：無（都在 `~/Projects/docs-sites/`）。
+- 遇到的問題：求真盃官網首頁與「比賽資訊」頁的比賽日期不一致（12/12–13 與 11/14–15），目錄資料新增「文件互相矛盾」欄位照實列出。
+- 給下一個代理的提醒：目錄網站的現況與規則一律看 `~/Projects/docs-sites/tw-hs-contests/AGENTS.md`，不要在本 repo 重複記錄。
+
 ## 2026-11-18 20:47 ｜ 執行者：Claude Code (Fable 5.2)
 - 做了什麼：使用者同意目錄網站的方案（收錄邊界、每則一個 JSON 檔、另開公開 repo、GitHub Pages），並指定用 `~/Projects/docs-sites` 的規則建站；本 repo 不必改私有。已在 `~/Projects/docs-sites/tw-hs-contests/`（暫名）建立：比賽資料的欄位定義、抓取並快取頁面文字的腳本、核對腳本（引句須出現在原文、日期須出現在引句、至少一個連結），以及兩則由今天快照轉出並通過核對的範例資料（龍華短影音、東海智慧永續）。核對腳本已用錯誤日期與捏造引句實測會擋下。**本 repo 的提示詞與每日蒐集沒有變動。**
 - 產出檔案：無（產出都在 `~/Projects/docs-sites/tw-hs-contests/`，該處尚未建立 git）。
