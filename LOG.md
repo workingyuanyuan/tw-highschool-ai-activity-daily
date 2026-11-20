@@ -1,3 +1,33 @@
+## 2026-11-20 23:45 ｜ 執行者：Claude Code (Fable 5.2)
+- 做了什麼：公開競賽目錄（`~/Projects/docs-sites/tw-hs-contests/`）的蒐集流程。`pipeline/fetch.py` 改為可讀 PDF、Word、PowerPoint、Google 文件／試算表／簡報、雲端硬碟檔案與資料夾、JavaScript 頁面與獎金獵人內頁；新增 `candidates.py`（從每日快照建立待讀佇列）、`extract.py`（Gemini 與 GPT 各自獨立讀取，程式比對原句與日期，再比對兩次讀取的關鍵事實）、`daily.py`（佇列、重查、讀取、補第二次讀取、產頁）。以今日快照 96 則跑完第一輪：92 則建檔，81 則有頁面（兩次讀取一致 22 則），11 則無頁面（4 則兩次讀取矛盾、7 則簡章只有海報或須登入），4 則判定不收錄或連結錯誤，3 則抓不到（獎金獵人頁面已 404 等）。`pnpm verify` 通過（110 頁）。兩份每日蒐集 prompt 新增「📋 目錄候選」一節，讓日報因自身條件不收的比賽也帶網址進入目錄。
+- 產出檔案：上述網站目錄；`prompts/daily-collection.md`、`prompts/daily-collection-standalone.md`；截圖在 `~/Projects/docs-sites/preview/tw-hs-contests/full/`。
+- 遇到的問題：GPT 讀者（codex）約 45 次後用完額度（2026-11-21 03:57 重置），其餘比賽只有 Gemini 一次讀取，之後由 `daily.py` 補第二次讀取。學校公告頁的附件網址含空白與中文，原本抓不到，已修正；學校網站選單的雲端連結會被誤當附件，已改為依比賽名稱與檔名評分。
+- 給下一個代理的提醒：網站仍未建 git、未發布、未排程。日報執行後跑 `pnpm daily` 即可更新目錄。本筆、09:22 的每日蒐集紀錄與 prompt 修改都尚未 commit。
+
+## 2026-11-20 12:50 ｜ 執行者：Claude Code (Fable 5.2)
+- 做了什麼：公開目錄網站（`~/Projects/docs-sites/tw-hs-contests/`）外觀改版。使用者不喜歡原本外觀，從四個方案（卡片、報刊、資料表、海報色塊）選了「報刊」，並要求符合 `docs-sites` 規範。該規範 2026-11-20 改寫過（新增 Visible page 一節），因此一併調整：注意事項移到內文之後的頁面註記；頁面不再寫「未讀文件」「文件沒有提到」「查證狀態」，未知或無原句支持的項目不出現在頁面（資料檔仍保留 `basis`、`unread`、`level`）；未通過檢查的紀錄不產生頁面；連結全部併入出處；主題改三顆按鈕；首頁與 `llms.txt` 註明本站不是主辦單位。`pnpm verify` 通過（11 頁），淺色、深色、手機、1920、2560 寬度截圖無橫向捲動。
+- 產出檔案：`~/Projects/docs-sites/tw-hs-contests/`（`src/styles/site.css`、`src/components/`、`pipeline/build_pages.py`、`AGENTS.md`、`about.md`）；截圖在 `~/Projects/docs-sites/preview/tw-hs-contests/b/` 與 `options/`。
+- 遇到的問題：無。
+- 給下一個代理的提醒：目錄網站仍未建 git、未發布，外觀待使用者確認。本筆與同日 09:22 的每日蒐集產出都尚未 commit。
+
+## 2026-11-20 09:22 ｜ 執行者：本機（WSL2／Antigravity (Gemini 4 Neon)）
+- 做了什麼：依 `prompts/daily-collection.md` 執行 2026-11-20（五）每日蒐集，完整讀取全部 21 個啟用來源（21／21；其中獎金獵人以 Playwright 捲動展開 209 則，北一女中與中山女高改讀 `/category/news/news1/page/1..6/` 補齊近月公告）。以 `activities-2026-11-18.md` 為比較基準：
+  - 重讀既有全部 13 則 S／A 級，並補讀佛光三好 AI 須知 PDF 與切結書 DOCX（移除【附件未讀】）、宮掌櫃說明手冊 PDF（移除未讀，並依官網更正複賽時間為 12-13 上午 09:00）、臺南大學全國 AI 專題切結書與作品說明書 DOCX，並確認龍華 2050 官網無外部簡章下載檔。
+  - 解開原 4 則「待讀簡章」中的 3 則：僑光行流盃（自高師大附中取得正式公文與附件 1 競賽辦法 32 頁，視覺檢視完畢 → 晉升 **S 級**）、南開行銷新思維（解碼海報 QR code 找到行管系官網與官方活動辦法 PDF → 晉升 **A 級**，維持【附件未讀】因報名表單須登入 Google）、輔英 H-Inno 2026（取得斗六高中轉發之 Google Drive 簡章 PDF → 命中 D11 歸入 **B 級**）。
+  - 新發現並收錄 **S 級 1 則**（健行科大等「2026 全國新零售競賽」）、**A 級 2 則**（NOWNEWS 今日新聞「2026年跨世代公民提案競賽」、聯華神通＆育秀教育基金會「第 24 屆育秀盃創意獎」品牌形象類）、**B 級 20 則**（加上輔英 H-Inno 共新增 21 則）、**門檻四排除 5 則**。
+  - 補查移出已截止之淡江「2026書藝智生」（官方 PDF 明載 115 年 11 月 16 日止）；補齊生策會醫療科技與僑光新農業獎項明細（前者移除 D6）；門檻四排除表依 2026-11-18 提醒全數補齊第 5 欄「公告網址」。
+  - 最終快照規模：**S 級 8 則、A 級 10 則、B 級 54 則、待讀簡章 1 則、已排除・需實體製作 26 則**；已完成漏收自查（臺南女中、西松高中各 15 則）與程式化天數／排序／格式核對。
+- 產出檔案：[activities/activities-2026-11-20.md](activities/activities-2026-11-20.md)、[digest/2026-11-20.md](digest/2026-11-20.md)
+- 遇到的問題：
+  - `aidea-web.tw`（教育部 AI CUP 太陽能板議題頁）Playwright 連線逾時 30 秒未能重讀，已於條目「最後核對」實情紀錄並沿用 2026-11-18 核對內容（已確認 `aicup.tw/ai-cup-2026-competition` 仍進行中）。
+  - 僑光行流盃活動官網 `https://mdm.ocu.edu.tw/contest/` 仍回傳 HTTP 500，雖已透過高師大附中公文附件讀完完整簡章，仍在條目與日報標註官網異常提醒師生確認。
+  - 科普 AI 壁報競賽已自臺南女中高解析度海報解碼 QR code 取得 Google 表單連結，但表單須登入 Google 帳號方能開啟，仍維持待讀簡章。
+  - 龍華科大「交通安全AI巡守隊－全國黑客松競賽」（`https://mmdmay.github.io/AITS/`）確認黑客松報名仍未開放（僅開放工作坊）。
+- 給下一個代理的提醒：
+  - 北一女中與中山女高的分頁網址為 `/category/news/news1/page/N/`，直接抓 `/news/page/2/` 會回傳「找不到符合條件的頁面」（404）。
+  - 獎金獵人以 Playwright 捲動可展開 200+ 則，抓單則詳情時用 `curl` 讀取 `script[type="application/ld+json"]` 的 `@graph[0].description` 最快，但請控制並發（≤4 或循序加延遲）以免觸發暫時性限流回傳空內容。
+  - 明日優先重查：`aidea-web.tw` 是否恢復、`mdm.ocu.edu.tw/contest/` 是否解除 500、`mmdmay.github.io/AITS/` 黑客松是否開放報名，以及 11-22 截止的東海智慧永續（A 級）。
+
 ## 2026-11-18 22:32 ｜ 執行者：Claude Code (Fable 5.2)
 - 做了什麼：使用者決定目錄網站只做繁體中文、外觀樸素、名稱 `tw-hs-contests`。在 `~/Projects/docs-sites/tw-hs-contests/` 建好範例網站：三則範例比賽（龍華短影音、東海智慧永續、求真盃）、由資料檔產生頁面的腳本、首頁、截止月份與類別索引、關於頁、每頁的 Markdown 版本、`llms.txt` 與資料檔；`pnpm verify` 通過。截圖存於 `~/Projects/docs-sites/preview/tw-hs-contests/`，等待使用者確認外觀。**尚未建立 git、尚未發布。本 repo 沒有變動。**
 - 產出檔案：無（都在 `~/Projects/docs-sites/`）。
