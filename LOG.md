@@ -1,3 +1,9 @@
+## 2026-11-21 10:40 ｜ 執行者：Claude Code (Opus 5.5)
+- 做了什麼：依使用者決定放寬公開目錄的頁面條件：費用與到場形式只是日報的個人判斷標準，目錄頁面只要求截止日與參賽資格有原句依據（`pipeline/validate.py` 的 `KEY_FACTS`）。兩次讀取的比對也改為只以截止日與參賽資格（含分組、地區、推薦）判定矛盾；到場或費用矛盾時，該項從紀錄移除（不在頁面列出），頁面照常產生。既有紀錄依新規則重新判定：頁面 81 → 87 則，兩次讀取一致 22 → 27 則，無頁面剩 5 則（3 則截止日或資格矛盾、2 則截止日或資格沒有依據）。`about.md` 與網站 `AGENTS.md` 同步更新，`pnpm verify` 通過（116 頁）。
+- 產出檔案：`~/Projects/docs-sites/tw-hs-contests/`（`pipeline/validate.py`、`pipeline/extract.py`、`data/contests/` 5 筆、`src/content/docs/about.md`、`AGENTS.md`）。
+- 遇到的問題：無。
+- 給下一個代理的提醒：日報仍以費用與到場形式判斷 S／A／B，這次修改只影響公開目錄。目錄頁面上空白的到場或費用欄表示沒有資料，不表示免費或線上。
+
 ## 2026-11-20 23:45 ｜ 執行者：Claude Code (Fable 5.2)
 - 做了什麼：公開競賽目錄（`~/Projects/docs-sites/tw-hs-contests/`）的蒐集流程。`pipeline/fetch.py` 改為可讀 PDF、Word、PowerPoint、Google 文件／試算表／簡報、雲端硬碟檔案與資料夾、JavaScript 頁面與獎金獵人內頁；新增 `candidates.py`（從每日快照建立待讀佇列）、`extract.py`（Gemini 與 GPT 各自獨立讀取，程式比對原句與日期，再比對兩次讀取的關鍵事實）、`daily.py`（佇列、重查、讀取、補第二次讀取、產頁）。以今日快照 96 則跑完第一輪：92 則建檔，81 則有頁面（兩次讀取一致 22 則），11 則無頁面（4 則兩次讀取矛盾、7 則簡章只有海報或須登入），4 則判定不收錄或連結錯誤，3 則抓不到（獎金獵人頁面已 404 等）。`pnpm verify` 通過（110 頁）。兩份每日蒐集 prompt 新增「📋 目錄候選」一節，讓日報因自身條件不收的比賽也帶網址進入目錄。
 - 產出檔案：上述網站目錄；`prompts/daily-collection.md`、`prompts/daily-collection-standalone.md`；截圖在 `~/Projects/docs-sites/preview/tw-hs-contests/full/`。
