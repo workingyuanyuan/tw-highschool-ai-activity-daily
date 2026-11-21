@@ -1,3 +1,27 @@
+## 2026-11-21 14:40 ｜ 執行者：Claude Code (Opus 5.5)
+- 做了什麼：公開目錄改為接在日報之後更新（使用者手動貼「執行 daily-collection.md」，沒有固定時間）。網站新增 `pnpm publish-daily`（`scripts/publish-daily.sh`：git pull、每日流程、`pnpm verify`、只 commit `data`、`src/content/docs`、`public/data` 後推送部署）；`prompts/daily-collection.md` 第十五節新增「最後一步：更新公開競賽目錄」，並把結果行寫進 `LOG.md`。
+- 產出檔案：`prompts/daily-collection.md`；`~/Projects/docs-sites/tw-hs-contests/scripts/publish-daily.sh`、`package.json`、`AGENTS.md`。
+- 遇到的問題：提交網站時用了 `git add -A`，把另一個工作階段尚未完成的 sitemap、搜尋測試、索引頁描述改動一起 commit 並推送（commit 0cb412d）。部署的檢查通過，線上網站正常；該工作階段仍在修改同一批檔案。
+- 給下一個代理的提醒：docs-sites 底下可能有其他工作階段同時修改，commit 前看 `git status`，只加自己改的路徑。`publish-daily` 尚未實際跑過一輪。
+
+## 2026-11-21 14:20 ｜ 執行者：Claude Code (Opus 5.5)
+- 做了什麼：公開目錄的下一步。(1) 跑每日流程：15 則 GPT 第二次讀取，12 則一致；發現 21 則「文件有變動」幾乎都是瀏覽人次等計數器，改為只在新增或刪除的內容提到截止、報名、日期時才重讀（今日資料試算 21 → 4 則）；參賽對象比對收斂為「高中、高職能否參加」，原本 2 則因五專或國中小列與不列判成矛盾的改為一致。現有 92 則、87 頁、兩次讀取一致 33 則。(2) 代理測試 10 題（Claude Sonnet 一次）：本站 9 題通過、1 題部分（q08 漏收費），19 次抓取；從主辦單位官網起始 1 題通過、2 題部分、7 題失敗（JS 頁面、403、空白頁）。(3) 網站建立 git repo（作者信箱為 GitHub noreply）；使用者確認後建立公開 repo `workingyuanyuan/tw-hs-contests` 並發布到 https://workingyuanyuan.github.io/tw-hs-contests/ （GitHub Pages，推送 `main` 即部署）。使用者決定公開 repo 保留提到私人日報 repo 的段落。
+- 產出檔案：`~/Projects/docs-sites/tw-hs-contests/`（`pipeline/fetch.py`、`daily.py`、`extract.py`、`tests/agent-eval/`、`AGENTS.md`）。
+- 遇到的問題：`pnpm daily -- --second 15` 的 `--` 會原樣傳給程式導致失敗，應寫 `pnpm daily --second 15`（AGENTS.md 已更正）。
+- 給下一個代理的提醒：每日更新尚未排程，頁面只在有人跑 `pnpm daily` 並推送時更新；GitHub Actions 每日重建若要重跑 `build_pages.py`，需要 `cache/`（未進版本庫）才能做原句檢查。
+
+## 2026-11-21 12:50 ｜ 執行者：Claude Code (Opus 5.5)
+- 做了什麼：依使用者回饋調整公開目錄。來源不擴充到主辦端或官方（主辦方一年約辦一次，天天檢視浪費額度；二手彙整來源已覆蓋大部分），寫入網站 `AGENTS.md`。首頁改為最上方即將截止（14 天內）與新收錄兩張短表（截止日、比賽名，各 8 則），之後才是月份、類別、封存索引。列表拿掉「條件」欄。刪除說明網站或頁面本身的句子：首頁的介紹句與描述改為事實（可報名 N 則、N 則在 14 天內截止），索引頁的描述改為「N 則，最早在某日截止」並刪除「共 N 則，依截止日排序」，比賽頁注意事項不再重複報名截止日、適用範圍不再重複主辦。「要交什麼」改為清單。`pnpm verify` 通過；截圖在 `~/Projects/docs-sites/preview/tw-hs-contests/v3/`。
+- 產出檔案：`~/Projects/docs-sites/tw-hs-contests/`（`pipeline/build_pages.py`、`src/styles/site.css`、`about.md`、`AGENTS.md`）。
+- 遇到的問題：首頁短表放在最上方時，若列數超過 8 或帶內容摘要，類別連結會超出代理讀取的前 5,000 字，`pnpm verify` 會失敗。
+- 給下一個代理的提醒：類別或月份變多時，首頁短表的列數（`HOME_ROWS`）可能要再降。
+
+## 2026-11-21 12:40 ｜ 執行者：Claude Code (Opus 5.5)
+- 做了什麼：公開目錄改版。使用者指出網站仍是個人日報的框架，要求以「吸引全國師生」重新設計。請 GPT Astra、Gemini Argon、Claude Fable 三位顧問獨立給意見，採用一致處，分歧由使用者決定：費用只在要收費時列出；文件矛盾維持 AI 擇一；docs-sites 規範不破例。實作：比賽頁拿掉到場、AI 規定與簡章原文（原句留在資料檔）；列表改為「截止日｜比賽與一句話內容｜參賽對象｜條件」；首頁改為即將截止（14 天內）與新收錄；新增封存（`/archive/<年-月>/`，比賽網址不變）；截止日改為「新參賽者報名的最後一天」（`validate.entry_deadline`，排除決賽、複賽等入圍者專用期限，分階段比賽取下一個未過的期限）；比賽頁加「分享到 LINE」與「複製公告文字」按鈕（文章容器外）；每日流程改為 Gemini 讀全部、GPT 每次最多第二讀 15 則且優先近截止者。`pnpm verify` 通過（116 頁）；截圖在 `~/Projects/docs-sites/preview/tw-hs-contests/v2/`。
+- 產出檔案：`~/Projects/docs-sites/tw-hs-contests/`（`pipeline/build_pages.py`、`validate.py`、`extract.py`、`daily.py`、`src/components/Footer.astro`、`src/styles/site.css`、`src/lib/site.mjs`、`about.md`、`astro.config.mjs`、`AGENTS.md`）；顧問意見在 `~/.local/state/delegation-log/tw-hs-contests/`。
+- 遇到的問題：手機版三欄表格第一欄不換行造成橫向捲動，已修。
+- 給下一個代理的提醒：分享按鈕用 `https://line.me/R/share?text=`，尚未在手機上實測。來源擴充（縣市教育局、國教署、技藝競賽平臺）與去重鍵、RSS、行事曆檔尚未做。
+
 ## 2026-11-21 10:40 ｜ 執行者：Claude Code (Opus 5.5)
 - 做了什麼：依使用者決定放寬公開目錄的頁面條件：費用與到場形式只是日報的個人判斷標準，目錄頁面只要求截止日與參賽資格有原句依據（`pipeline/validate.py` 的 `KEY_FACTS`）。兩次讀取的比對也改為只以截止日與參賽資格（含分組、地區、推薦）判定矛盾；到場或費用矛盾時，該項從紀錄移除（不在頁面列出），頁面照常產生。既有紀錄依新規則重新判定：頁面 81 → 87 則，兩次讀取一致 22 → 27 則，無頁面剩 5 則（3 則截止日或資格矛盾、2 則截止日或資格沒有依據）。`about.md` 與網站 `AGENTS.md` 同步更新，`pnpm verify` 通過（116 頁）。
 - 產出檔案：`~/Projects/docs-sites/tw-hs-contests/`（`pipeline/validate.py`、`pipeline/extract.py`、`data/contests/` 5 筆、`src/content/docs/about.md`、`AGENTS.md`）。
