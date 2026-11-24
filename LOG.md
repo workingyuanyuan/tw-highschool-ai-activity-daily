@@ -1,3 +1,9 @@
+## 2026-11-24 ｜ 執行者：Claude Code (Opus 5.5)
+- 做了什麼：寫交接文件 `HANDOFF-catalogue.md`。公開競賽目錄改為自己讀 42 個來源找比賽，不再讀日報快照；`pnpm publish-daily` 只檢查並推送目錄已寫好的資料，不再跑每日流程。交接文件列出日報 prompt 因此不對的地方、目錄提供的資料介面與待決定事項。日報的 prompt 沒有修改。
+- 產出檔案：`HANDOFF-catalogue.md`；目錄 `AGENTS.md` 新增「Programs that read the catalogue」一節。
+- 遇到的問題：無。
+- 給下一個代理的提醒：在第十五節修改前，執行日報時**不要**跑 `pnpm publish-daily`。先讀 `HANDOFF-catalogue.md`。
+
 ## 2026-11-21 14:40 ｜ 執行者：Claude Code (Opus 5.5)
 - 做了什麼：公開目錄改為接在日報之後更新（使用者手動貼「執行 daily-collection.md」，沒有固定時間）。網站新增 `pnpm publish-daily`（`scripts/publish-daily.sh`：git pull、每日流程、`pnpm verify`、只 commit `data`、`src/content/docs`、`public/data` 後推送部署）；`prompts/daily-collection.md` 第十五節新增「最後一步：更新公開競賽目錄」，並把結果行寫進 `LOG.md`。
 - 產出檔案：`prompts/daily-collection.md`；`~/Projects/docs-sites/tw-hs-contests/scripts/publish-daily.sh`、`package.json`、`AGENTS.md`。
