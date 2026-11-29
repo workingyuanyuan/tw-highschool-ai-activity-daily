@@ -1,3 +1,9 @@
+## 2026-11-30 ｜ 執行者：Claude Code (Opus 5.5)
+- 做了什麼：依 `HANDOFF-catalogue.md` 修正日報 prompt 中與目錄新流程不符的三處。`prompts/daily-collection.md` 第十五節刪除「最後一步：更新公開競賽目錄」（`pnpm publish-daily`），改為一句：日報不執行、不修改 `tw-hs-contests` 裡的任何東西。兩份 prompt 都刪除「📋 目錄候選」一節與分段寫入裡的對應步驟；「已排除」表的「公告網址」欄保留必填，刪除「之後會轉進公開的競賽目錄」的理由。
+- 產出檔案：`prompts/daily-collection.md`、`prompts/daily-collection-standalone.md`、`HANDOFF-catalogue.md`。
+- 遇到的問題：無。
+- 給下一個代理的提醒：以下較早紀錄的提醒已過時，不要照做：11-21 各筆提到的 `pnpm publish-daily`、`pnpm daily`（說它們讀日報快照、跑每日流程），以及 11-20 23:45 的「日報執行後跑 `pnpm daily` 即可更新目錄」。目錄不再讀日報快照，也不讀「目錄候選」與「已排除」表。日報要不要改讀目錄資料、目錄每日更新由誰跑，仍待使用者決定（見 `HANDOFF-catalogue.md`「待決定」）。
+
 ## 2026-11-24 ｜ 執行者：Claude Code (Opus 5.5)
 - 做了什麼：寫交接文件 `HANDOFF-catalogue.md`。公開競賽目錄改為自己讀 42 個來源找比賽，不再讀日報快照；`pnpm publish-daily` 只檢查並推送目錄已寫好的資料，不再跑每日流程。交接文件列出日報 prompt 因此不對的地方、目錄提供的資料介面與待決定事項。日報的 prompt 沒有修改。
 - 產出檔案：`HANDOFF-catalogue.md`；目錄 `AGENTS.md` 新增「Programs that read the catalogue」一節。
