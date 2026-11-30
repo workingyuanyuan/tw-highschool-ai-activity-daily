@@ -1,4 +1,10 @@
 ## 2026-11-30 ｜ 執行者：Claude Code (Opus 5.5)
+- 做了什麼：依使用者決定，日報改從公開競賽目錄的 `contests.json` 出發，不再自己逐一讀來源。改寫 `prompts/daily-collection.md`：第三節取得目錄資料（公開網址，失敗時只讀本機 clone）、欄位用法與截止規則（同目錄 `entry_deadline`）；第四節用目錄原句初判（排除與 B 級可只用原句，依第六節同一順序，含例外）；第五節列 S／A 前自讀簡章；第九節以目錄 `id` 去重，S／A 只在首次、目錄 `updated` 變了、14 天內截止、自讀超過 14 天或有待確認標記時重讀（使用者決定）；第十五節漏收自查改為查目錄漏收，只回報不收（使用者決定），新增「給目錄的回報」表；第十六節頁首寫目錄建置日。判準（第六到八、十節）未改。PROJECT.md〇新增「架構」一節；standalone 版標為停用（使用者決定）；SOURCES.md、SOURCE-DISCOVERY.md、README、CLAUDE.md、AGENTS.md、HANDOFF-catalogue.md 同步。
+- 產出檔案：上列文件。
+- 遇到的問題：GPT 審查提出 16 點，採納 15 點（資格 `unread` 不得刪、同一筆多組別分開判、自讀的延期原文優先、`date: null`、官網共用時的對應、各條目記目錄更新日、只拿完整快照比較等）。未採納「缺切結書就進待讀簡章」：與 2.0c 已校準的【附件未讀】級別不變相衝突。
+- 給下一個代理的提醒：新流程還沒實跑過。第一輪的比較基準是 `activities-2026-11-20.md`（沒有目錄 id，依第九節第 2 點用官網＋名稱＋主辦對應），所有條目都當作目錄有更新而重判。目錄資料 11-26 建置、目錄還有約 300 則候選未讀成紀錄，新進段落可能偏少。`activities-2026-11-20.md` 與 `digest/2026-11-20.md` 至今未 commit。
+
+## 2026-11-30 ｜ 執行者：Claude Code (Opus 5.5)
 - 做了什麼：依 `HANDOFF-catalogue.md` 修正日報 prompt 中與目錄新流程不符的三處。`prompts/daily-collection.md` 第十五節刪除「最後一步：更新公開競賽目錄」（`pnpm publish-daily`），改為一句：日報不執行、不修改 `tw-hs-contests` 裡的任何東西。兩份 prompt 都刪除「📋 目錄候選」一節與分段寫入裡的對應步驟；「已排除」表的「公告網址」欄保留必填，刪除「之後會轉進公開的競賽目錄」的理由。
 - 產出檔案：`prompts/daily-collection.md`、`prompts/daily-collection-standalone.md`、`HANDOFF-catalogue.md`。
 - 遇到的問題：無。

@@ -47,7 +47,7 @@
 請讀取 prompts/daily-collection.md 並完成今天的活動日報。
 ```
 
-AI 將會依照 `SOURCES.md` 中的來源清單依序讀取、解析附件簡章（如 PDF 或 DOC 檔案）、套用篩選規則，並產出當天的日報檔案（`activities/activities-YYYY-MM-DD.md`）。
+AI 會讀取公開競賽目錄的資料（`https://yuanaruru.com/tw-hs-contests/data/contests.json`）、套用篩選與分級規則，推薦前再自行讀完簡章，並產出全量快照（`activities/activities-YYYY-MM-DD.md`）與短日報（`digest/YYYY-MM-DD.md`）。比賽的蒐集由公開競賽目錄自己的流程負責。
 
 若要在 2026-09-01 校準後檢查新規則是否改善產出，可在日報完成後再輸入：
 
@@ -87,7 +87,7 @@ AI 將會依照 `SOURCES.md` 中的來源清單依序讀取、解析附件簡章
 ## 維護與變更指引
 
 - **調整篩選標準**：請以 [PROJECT.md](PROJECT.md) 為主要修訂依據。修改後請同步更新 `prompts/` 目錄下的執行提示詞，以維持執行邏輯一致。
-- **擴充活動來源**：可將新來源加入 [SOURCES.md](SOURCES.md)，優先選擇設有競賽專區或持續轉發活動的高中職公告頁。
+- **擴充活動來源**：比賽由公開競賽目錄蒐集，新增來源請在目錄的工作階段處理；[SOURCES.md](SOURCES.md) 只供日報的漏收自查挑選。
 - **執行紀錄存查**：每次完成蒐集後，依規範於 [LOG.md](LOG.md) 追加當次執行結果。
 
 ---
