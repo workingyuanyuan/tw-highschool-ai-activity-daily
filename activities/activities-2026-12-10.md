@@ -1588,7 +1588,7 @@
 - 到場要求：無。原文：「一律採線上報名，不接受紙本」；初審、決審由評審團審查，未要求到場。
 - AI 使用規範：著作權切結書（附件七）：「本競賽不得全使用AI（人工智慧）進行文字企劃創作，運用AI輔助生成部分文字、圖片等內容則不在此限，企劃內容至少需50%為創作者原創拍攝製作。參賽者運用 AI 技術生成之內容，如有侵害著作權或違反法令之情事，應自負相關法律責任」；企劃書項目 9 可附「AI 使用情形」。（已讀：〈第13屆MATA獎–Butaso！努力專注！115年-116年大專校院暨高級中等學校學生原住民族主題影音及拍片企劃競賽辦法〉https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg225/第13屆MATA獎-Butaso.pdf ，搜尋取得）
 - 不可由 AI 代勞的必要工作：企劃內容至少一半要原創；原住民族文化關聯性佔評分 40%。
-- 活動辦法：[競賽辦法 PDF（建國中學網站上的副本，搜尋取得）](https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg225/%E7%AC%AC13%E5%B1%86MATA%E7%8D%8E-Butaso.pdf)；官網 https://mata.moe.edu.tw/ 本輪因憑證錯誤讀不到
+- 活動辦法：[競賽辦法 PDF（成功高中網站上的副本，搜尋取得，2026-12-19 更正校名）](https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg225/%E7%AC%AC13%E5%B1%86MATA%E7%8D%8E-Butaso.pdf)；官網 https://mata.moe.edu.tw/ 本輪因憑證錯誤讀不到
 - 報名：報名表單 https://forms.gle/8DDoVv2mmJ2ARSvv7 （網址取自辦法原文，本輪未開啟）
 - 公告來源：11-16 條目所列的高師大附中（announcement/21155）與斗六高中（2026/10/02/67711）兩個轉發網址，本輪開啟後一個是不相干的綜合公告頁、一個回「找不到符合條件的頁面」
 - 目錄：`2027-moe-mata-award`｜目錄更新 2026-11-20｜[目錄頁](https://yuanaruru.com/tw-hs-contests/contests/2027-moe-mata-award/)
