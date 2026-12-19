@@ -1,47 +1,38 @@
 # 高中職 AI 活動日報
 
-每天自動追蹤並篩選全臺灣適合高中職學生參加的 **AI 相關競賽與活動**，產出可用於累積學習歷程檔案與科大備審素材的每日清單。
+這份日報從[公開競賽目錄](https://yuanaruru.com/tw-hs-contests/)挑出全臺高中職學生可以參加、能留下作品集素材的競賽。老師可以先看短日報，再從完整清單查簡章、獎項與 AI 使用限制。競賽主題不限 AI。
 
-專案核心在於從各級學校、教育主管機關與競賽平台的公告中，預先過濾掉無關、已截止或不適用的資訊，協助指導老師省去每日搜尋與比對簡章的時間。
+以 2026-12-10 為例，見[短日報](digest/2026-12-10.md)與[完整清單](activities/activities-2026-12-10.md)。這兩份是當天的紀錄，後續校準不回寫舊日報。
 
-產出範例請參考：[activities/activities-2026-08-17.md](activities/activities-2026-08-17.md)
-（包含 A 級精選活動表格、作品產出要求、獎項與截止倒數，以及 B 級補充資訊）。
+## 怎麼看分級
 
----
+- **S 級**是全程不需到場、免報名費，且沒有其他保留事項的推薦。
+- **A 級**是有一項保留的推薦，例如只有入圍者需要到場。
+- **B 級**供補充參考，例如限單一縣市、限制作品內容使用 AI，或未分學生組而須與社會人士競爭。簡章明訂作品必須使用 AI 時，未分學生組這一項不扣分。
+- **待讀簡章**表示還缺判定所需的辦法本文，暫不分級。
 
-## 篩選原則
-
-本專案主要針對高中職（特別是具備 AI 應用與技術能力之學生）進行篩選，核心標準包含：
-
-- **A 級（精選推薦）**：全臺灣高中職學生可報名、能運用 AI 工具完成作品並展現 AI 能力、具備實質作品產出（如專題、應用、影片、海報等）。
-- **降為 B 級（補充參考）**：
-  - 活動明文禁止使用生成式 AI（含禁止 AI 製圖或文本生成）。
-  - 限定單一縣市或特定學校報名（地區限定）。
-  - 未設學生組別，需與社會專業人士共同競爭。
-  - 純文學寫作或難度明顯超出高中職範疇。
-- **排除收錄**：已過報名截止日、僅限大專院校以上、研習營隊等非成果產出型活動。
-
----
+推薦前須核對簡章。完整判準與例外見[日報提示詞](prompts/daily-collection.md)第六節。
 
 ## 取得專案
 
-本專案無需安裝任何程式語言環境或依賴套件。若要將專案下載至電腦中，可開啟支援終端機或 Git 的 AI 工具（例如 Antigravity、Claude Code、Codex 等），輸入以下指令即可自動完成下載：
+專案只有 Markdown 文件，無需安裝套件。執行日報的 AI 工具須能讀寫專案檔案、下載公開資料、開啟動態網頁及讀取 PDF、Word 附件。
 
-```text
-請幫我下載這個專案並進入專案目錄：https://github.com/workingyuanyuan/tw-highschool-ai-activity-daily.git
+目前公開目錄版在 `restructure/step1-2` 分支。直接下載預設分支 `master` 會取得舊版。可在終端機執行以下指令，或在 GitHub 切到[公開目錄版](https://github.com/workingyuanyuan/tw-highschool-ai-activity-daily/tree/restructure/step1-2)再選 **Code → Download ZIP**。
+
+```bash
+git clone --branch restructure/step1-2 --single-branch https://github.com/workingyuanyuan/tw-highschool-ai-activity-daily.git
+cd tw-highschool-ai-activity-daily
 ```
 
-*(若習慣自行操作，亦可直接使用 Git Clone 或點擊 GitHub 頁面的「Download ZIP」下載解壓縮)*
-
----
+只有網頁對話、無法讀寫專案目錄時，可直接閱讀 [digest/](digest/) 裡的日報。舊版 `daily-collection-standalone.md` 已停用。
 
 ## 執行方式
 
-本專案將篩選邏輯與各站處理規則定義於提示詞（Prompt）中，由具備網路讀取與檔案解析能力的 AI 工具執行。
+下載專案後不會自動執行。請在專案根目錄開啟支援上述功能的 AI 工具，依需要選擇以下操作。
 
 ### 1. 單次執行（產出今日日報）
 
-在專案目錄下開啟支援檔案系統的 AI 工具（例如 Antigravity、Claude Code、Codex 等），輸入以下指令：
+當天已有日報時，重新執行會覆寫當天的快照與短日報。
 
 ```text
 請讀取 prompts/daily-collection.md 並完成今天的活動日報。
@@ -49,23 +40,23 @@
 
 AI 會讀取公開競賽目錄的資料（`https://yuanaruru.com/tw-hs-contests/data/contests.json`）、套用篩選與分級規則，推薦前再自行讀完簡章，並產出全量快照（`activities/activities-YYYY-MM-DD.md`）與短日報（`digest/YYYY-MM-DD.md`）。比賽的蒐集由公開競賽目錄自己的流程負責。
 
-若要在 2026-09-01 校準後檢查新規則是否改善產出，可在日報完成後再輸入：
+### 2. 只測試分級，不產生日報
+
+在 AI 工具中輸入以下文字，可用專案內的校準樣本檢查規則，無須連網。預期遠哲、金電光、致理盃依序為 B／D2、B／D4、B／D2，FUSO 為 S。
 
 ```text
-請讀取 prompts/review-calibration-2026-09-01.md，比較今日與前一日快照並回報校準造成的差異與是否改善。
+請依 prompts/review-calibration-2026-09-01.md 執行離線回歸測試，逐案回報判定與依據，不改檔案。
 ```
 
-### 2. 設定每日自動排程
+日報完成後，也可以請 AI 依[同一份檢查提示詞](prompts/review-calibration-2026-09-01.md)比對最近兩份完整快照。若要核對原始網頁，請另開獨立對話，依[審查提示詞](prompts/audit-agent.md)抽查指定的完整快照。
 
-若希望讓 AI 每天固定時間自動執行並產出日報，可直接輸入以下指令建立排程：
+### 3. 設定每日自動排程
+
+若 AI 工具支援排程，可指定專案目錄和臺灣時間。
 
 ```text
-請設定排程：每天早上 08:00 自動讀取 prompts/daily-collection.md 並完成當天的活動日報。
+請在這個專案目錄設定排程，每天臺灣時間 08:00 讀取 prompts/daily-collection.md，依當天的臺灣日期完成日報。
 ```
-
-### 3. 無本機檔案系統之環境
-
-若於純網頁對話介面（如 ChatGPT 或 Claude 網頁版）執行，請複製 [prompts/daily-collection-standalone.md](prompts/daily-collection-standalone.md) 之全文貼入對話框，AI 將直接於對話中輸出日報。
 
 ---
 
@@ -77,7 +68,7 @@ AI 會讀取公開競賽目錄的資料（`https://yuanaruru.com/tw-hs-contests/
 |---|---|---|
 | [PROJECT.md](PROJECT.md) | 專案核心定義：篩選標準、分類邏輯、欄位規格與協作規範 | 篩選原則調整時更新 |
 | [SOURCES.md](SOURCES.md) | 追蹤來源清單：包含高中職公告頁、競賽專區與平台狀態 | 新增來源或來源狀態異動時更新 |
-| [CALIBRATION.md](CALIBRATION.md) | 校準樣本：收錄 A 級與 B 級活動之實際範例 | 每學年定期複查 |
+| [CALIBRATION.md](CALIBRATION.md) | 校準樣本與分級回歸案例 | 每學年定期複查 |
 | [OPERATIONS.md](OPERATIONS.md) | 網站相容性說明：記錄各來源之讀取特性與格式問題 | 網站改版或讀取異常時更新 |
 | [LOG.md](LOG.md) | 執行紀錄：記錄每次日報執行狀況與問題排查 | 每次執行後追加記錄 |
 | `prompts/` | 執行提示詞：提供 AI 執行每日蒐集之完整指令 | 篩選原則變更時同步更新 |
@@ -86,7 +77,7 @@ AI 會讀取公開競賽目錄的資料（`https://yuanaruru.com/tw-hs-contests/
 
 ## 維護與變更指引
 
-- **調整篩選標準**：請以 [PROJECT.md](PROJECT.md) 為主要修訂依據。修改後請同步更新 `prompts/` 目錄下的執行提示詞，以維持執行邏輯一致。
+- **調整篩選標準**：請以 [PROJECT.md](PROJECT.md) 為主要修訂依據。修改後請同步更新 `prompts/daily-collection.md`，並核對校準案例。
 - **擴充活動來源**：比賽由公開競賽目錄蒐集，新增來源請在目錄的工作階段處理；[SOURCES.md](SOURCES.md) 只供日報的漏收自查挑選。
 - **執行紀錄存查**：每次完成蒐集後，依規範於 [LOG.md](LOG.md) 追加當次執行結果。
 
