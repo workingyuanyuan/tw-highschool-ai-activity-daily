@@ -1,3 +1,9 @@
+## 2026-12-30 00:06 ｜ 執行者：Codex（雲端）
+- 做了什麼：在日報第三節補上分階段報名的原文核對。依 README 離線入口逐案推演，12-30 首次收錄、12-29 已截止且第二階段限已登記者的合成案例，短日報新增 B 級由 1 則改為 0 則。早鳥結束後仍可一般報名至 12-31 的對照案維持 1 則。原分級六案符合預期。
+- 產出檔案：`prompts/daily-collection.md`、`prompts/review-calibration-2026-09-01.md`、README.md、LOG.md。
+- 遇到的問題：同組兩個期限都標為 `registration_deadline` 時，只取第一個未過期的日期會把僅供已登記者辦理第二階段報名的期限當成新參賽者的截止日。
+- 給下一個代理的提醒：本輪只測合成資料與既有校準樣本，未抓取目錄或產生日報。比較基準仍為 12-10，前次交接事項見下。
+
 ## 2026-12-19 23:56 ｜ 執行者：Codex（本機，PR #1 合併前審查）
 - 做了什麼：依審查意見保留原有「評分項目明列 AI 應用」標記條件。只有簡章要求作品使用 AI 才能免 D5。補明合列衝突、統計方式、待重讀順序及 S／A 勘誤交接，核對六個離線案例。另釐清非高中職組別、需登入表單的查核範圍及離線測試的六案。以[成功高中校網](https://www.cksh.tp.edu.tw/)及[競賽辦法](https://www.cksh.tp.edu.tw/wp-content/uploads/doc/cg225/%E7%AC%AC13%E5%B1%86MATA%E7%8D%8E-Butaso.pdf)核實 12-10 快照 MATA 獎副本所在學校，將建國中學改為成功高中。
 - 產出檔案：README.md、`prompts/daily-collection.md`、`prompts/audit-agent.md`、`prompts/review-calibration-2026-09-01.md`、`activities/activities-2026-12-10.md`、LOG.md。

@@ -40,9 +40,11 @@ cd tw-highschool-ai-activity-daily
 
 AI 會讀取公開競賽目錄的資料（`https://yuanaruru.com/tw-hs-contests/data/contests.json`）、套用篩選與分級規則，推薦前再自行讀完簡章，並產出全量快照（`activities/activities-YYYY-MM-DD.md`）與短日報（`digest/YYYY-MM-DD.md`）。比賽的蒐集由公開競賽目錄自己的流程負責。
 
-### 2. 只測試分級，不產生日報
+### 2. 離線測試分級與跨日報名，不產生日報
 
-在 AI 工具中輸入以下文字，可用專案內的校準樣本檢查規則，無須連網。共六案，預期遠哲、金電光、致理盃依序為 B／D2、B／D4、B／D2，僅要求揭露的設計獎與 FUSO 為 S，假設 FUSO 改為選用 AI 則為 B／D5。
+在 AI 工具中輸入以下文字，可用專案內的校準樣本檢查規則，無須連網。分級共六案，預期遠哲、金電光、致理盃依序為 B／D2、B／D4、B／D2，僅要求揭露的設計獎與 FUSO 為 S，假設 FUSO 改為選用 AI 則為 B／D5。
+
+另有兩個跨日案例，檢查第一階段截止後，只有仍接受新參賽者的活動會出現在「新增 B 級」。
 
 ```text
 請依 prompts/review-calibration-2026-09-01.md 執行離線回歸測試，逐案回報判定與依據，不改檔案。
